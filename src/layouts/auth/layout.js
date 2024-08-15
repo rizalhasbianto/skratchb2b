@@ -82,7 +82,7 @@ export const Layout = (props) => {
               }}
               variant="h1"
             >
-              Side B{' '}
+              B-Side{' '}
               <Box
                 component="a"
                 sx={{ color: '#15B79E' }}
@@ -96,7 +96,7 @@ export const Layout = (props) => {
               sx={{ mb: 3 }}
               variant="subtitle1"
             >
-              B2B by SKRATCH
+              by SKRATCH
             </Typography>
           </Box>
         </Grid>
