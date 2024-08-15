@@ -348,13 +348,15 @@ export const UpdateCompanyContactDefault = async (props) => {
 };
 
 export const UpdateCompanyUserToMongo = async (id, updatedData, userData) => {
-  const findUserTarget = userData.findIndex((item) => item.email === updatedData.email);
+  const findUserTarget = userData.findIndex((item) => item.detail.email === updatedData.email);
+  console.log("findUserTarget", findUserTarget)
+  console.log("userData", userData)
   const contactUpdate = [...userData];
   contactUpdate[findUserTarget] = {
     name: updatedData.firstName + " " + updatedData.lastName,
     email: updatedData.email,
     phone: updatedData.phone,
-    default: updatedData.default,
+    default: userData[findUserTarget].default,
   };
   const mongoRes = await useDataService("/api/company/update-company", "POST", {
     id: id,

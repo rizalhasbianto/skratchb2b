@@ -61,14 +61,16 @@ const InventoryTable = (props) => {
   };
 
   const InvenotryQty = ({ data, selected }) => {
+    if(!data) return
     const qty = data.find((item) => item.name === selected);
     return qty.quantity;
   };
 
   const InvenotryProductQty = ({ data, selected }) => {
+    if(!data) return
     let qtySum = 0;
     data.forEach((x) => {
-      const qty = x.node.inventoryItem.inventoryLevel.quantities.find(
+      const qty = x.node.inventoryItem.inventoryLevel?.quantities.find(
         (item) => item.name === selected
       );
       qtySum += qty?.quantity ? qty.quantity : 0;
@@ -266,7 +268,7 @@ const InventoryTable = (props) => {
                               <Collapse in={expand === i ? true : false}>
                                 <Typography variant="body2" sx={{ textAlign: "center" }}>
                                   <InvenotryQty
-                                    data={varItem.node.inventoryItem.inventoryLevel.quantities}
+                                    data={varItem.node.inventoryItem.inventoryLevel?.quantities}
                                     selected="committed"
                                   />
                                 </Typography>
@@ -276,7 +278,7 @@ const InventoryTable = (props) => {
                               <Collapse in={expand === i ? true : false}>
                                 <Typography variant="body2" sx={{ textAlign: "center" }}>
                                   <InvenotryQty
-                                    data={varItem.node.inventoryItem.inventoryLevel.quantities}
+                                    data={varItem.node.inventoryItem.inventoryLevel?.quantities}
                                     selected="available"
                                   />
                                 </Typography>
@@ -286,7 +288,7 @@ const InventoryTable = (props) => {
                               <Collapse in={expand === i ? true : false}>
                                 <Typography variant="body2" sx={{ textAlign: "center" }}>
                                   <InvenotryQty
-                                    data={varItem.node.inventoryItem.inventoryLevel.quantities}
+                                    data={varItem.node.inventoryItem.inventoryLevel?.quantities}
                                     selected="on_hand"
                                   />
                                 </Typography>
@@ -295,9 +297,9 @@ const InventoryTable = (props) => {
                             <TableCell sx={childRowStyle(i)}>
                               <Collapse in={expand === i ? true : false}>
                                 <Typography variant="body2" sx={{ textAlign: "center" }}>
-                                  {varItem.node.inventoryItem.inventoryLevel.scheduledChanges.nodes
+                                  {varItem.node.inventoryItem.inventoryLevel?.scheduledChanges.nodes
                                     .length > 0
-                                    ? varItem.node.inventoryItem.inventoryLevel.scheduledChanges.nodes.map(
+                                    ? varItem.node.inventoryItem.inventoryLevel?.scheduledChanges.nodes.map(
                                         (qty) =>
                                           `${qty.quantity} at ${format(
                                             new Date(qty.expectedAt),
