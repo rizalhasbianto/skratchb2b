@@ -66,7 +66,7 @@ const InventoryTable = (props) => {
     return qty.quantity;
   };
 
-  const InvenotryProductQty = ({ data, selected }) => {
+  const InventoryProductQty = ({ data, selected }) => {
     if(!data) return
     let qtySum = 0;
     data.forEach((x) => {
@@ -118,7 +118,7 @@ const InventoryTable = (props) => {
                       </TableCell>
                       <TableCell sx={{ maxWidth: "600px", padding: "5px 16px" }}>
                       <Link href={`/products/${item.node.handle}?inventory=yes`}>
-                        <Stack direction={"row"} alignItems={"center"}>
+                        <Stack direction={"row"} alignItems={"center"} sx={{display:"inline-flex"}}>
                           <Box sx={{ position: "relative", width: "50px", height: "50px", mr: 1 }}>
                             <ImageComponent
                               img={item.node.featuredImage?.url}
@@ -135,7 +135,7 @@ const InventoryTable = (props) => {
                       <TableCell sx={{ padding: "0 16px" }}>
                         <Collapse in={expand === i ? false : true}>
                           <Typography variant="body2" sx={{ textAlign: "center" }}>
-                            <InvenotryProductQty
+                            <InventoryProductQty
                               data={item.node.variants?.edges}
                               selected="committed"
                             />
@@ -145,7 +145,7 @@ const InventoryTable = (props) => {
                       <TableCell sx={{ padding: "0 16px" }}>
                         <Collapse in={expand === i ? false : true}>
                           <Typography variant="body2" sx={{ textAlign: "center" }}>
-                            <InvenotryProductQty
+                            <InventoryProductQty
                               data={item.node.variants?.edges}
                               selected="available"
                             />
@@ -155,7 +155,7 @@ const InventoryTable = (props) => {
                       <TableCell sx={{ padding: "0 16px" }}>
                         <Collapse in={expand === i ? false : true}>
                           <Typography variant="body2" sx={{ textAlign: "center" }}>
-                            <InvenotryProductQty
+                            <InventoryProductQty
                               data={item.node.variants?.edges}
                               selected="on_hand"
                             />
@@ -165,9 +165,9 @@ const InventoryTable = (props) => {
                       <TableCell sx={{ padding: "0 16px" }}>
                         <Collapse in={expand === i ? false : true}>
                           <Typography variant="body2" sx={{ textAlign: "center" }}>
-                            <InvenotryProductQty
+                            <InventoryProductQty
                               data={item.node.variants?.edges}
-                              selected="incomming"
+                              selected="incoming"
                             />
                           </Typography>
                         </Collapse>

@@ -305,8 +305,13 @@ export const UpdateCompanyCatalog = async (props) => {
 export const AddNewUserToCompanyMongo = async (props) => {
   const { companyId, newUserData, userData = [], shopifyCustomerId } = props;
 
-  if (newUserData.default && userData.length > 0) {
-    userData.map((item) => (item.default = false));
+  if (userData.length > 0) {
+    userData.map((itm) => {
+      delete itm.detail;
+    });
+    if (newUserData.default) {
+      userData.map((item) => (item.default = false));
+    }
   }
 
   const userDataNew = [
@@ -349,8 +354,6 @@ export const UpdateCompanyContactDefault = async (props) => {
 
 export const UpdateCompanyUserToMongo = async (id, updatedData, userData) => {
   const findUserTarget = userData.findIndex((item) => item.detail.email === updatedData.email);
-  console.log("findUserTarget", findUserTarget)
-  console.log("userData", userData)
   const contactUpdate = [...userData];
   contactUpdate[findUserTarget] = {
     name: updatedData.firstName + " " + updatedData.lastName,

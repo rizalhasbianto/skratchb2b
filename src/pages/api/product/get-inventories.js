@@ -71,7 +71,7 @@ export default async function getProducts(req, res) {
                     title
                     sku
                     inventoryItem {
-                        inventoryLevel(locationId:"gid://shopify/Location/99852058905") {
+                        inventoryLevel(locationId:"gid://shopify/Location/71640547556") {
                             quantities(names:["incoming","on_hand","available","committed"]) {
                                 name
                                 quantity
@@ -98,7 +98,6 @@ export default async function getProducts(req, res) {
       companyPriceQuery.map(async (itm) => {
         const query = `{${itm}}`;
         const resShopify = await adminAPi(query);
-        console.log("resShopify", resShopify)
         resGetData.data.search.edges.forEach((dta) => {
           const prodVariants =
             resShopify.data[`prod_${dta.node.id.replace("gid://shopify/Product/", "")}`];
