@@ -94,6 +94,7 @@ const CompanyShipping = (props) => {
     onSubmit: async (values, helpers) => {
       setLoadSave(true);
       let resSaveCompany;
+      console.log("data.shipTo", data.shipTo)
       if (newAddress) {
         resSaveCompany = await AddNewShipToMongo(data._id, values, data.shipTo);
       } else {

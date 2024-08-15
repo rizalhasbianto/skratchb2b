@@ -379,7 +379,7 @@ export const UpdateCompanyShipToMongo = async (id, companyData, shipToData) => {
       state: companyData.stateName.name,
       zip: companyData.postalLocation,
     },
-    default: companyData.default,
+    default: shipToData[findShipTarget].default,
   };
   const mongoRes = await useDataService("/api/company/update-company", "POST", {
     id: id,
