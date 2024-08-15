@@ -48,6 +48,7 @@ export default async function getProducts(req, res) {
                     product {
                       id
                     }
+                    quantityAvailable
                   }
                 }
               }
