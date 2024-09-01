@@ -42,10 +42,9 @@ function Page() {
   const { data: sales, mutate: salesMutate, isLoading: salesLoading } = GetTotalSales();
   const { data: todayOrders } = GetTodayOrders();
   const { data: session } = useSession();
-  console.log("session", session);
 
   const salesData = [];
-  if (sales) {
+  if (sales && sales.newData.length > 0) {
     month.forEach((itm) => {
       const salesDataMonth = sales?.newData[0].sales.find((item) => item.month === itm.month);
       const salesTotal = Number((Number(salesDataMonth.sales) / 1000).toFixed(2));
