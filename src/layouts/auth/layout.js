@@ -82,13 +82,13 @@ export const Layout = (props) => {
               }}
               variant="h1"
             >
-              Welcome to{' '}
+              B-Side{' '}
               <Box
                 component="a"
                 sx={{ color: '#15B79E' }}
                 target="_blank"
               >
-                Certor
+                App
               </Box>
             </Typography>
             <Typography
@@ -96,7 +96,7 @@ export const Layout = (props) => {
               sx={{ mb: 3 }}
               variant="subtitle1"
             >
-              Powered by SKRATCH
+              by SKRATCH
             </Typography>
           </Box>
         </Grid>
