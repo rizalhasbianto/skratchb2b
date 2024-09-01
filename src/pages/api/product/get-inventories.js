@@ -71,7 +71,7 @@ export default async function getProducts(req, res) {
                     title
                     sku
                     inventoryItem {
-                        inventoryLevel(locationId:"gid://shopify/Location/99852058905") {
+                        inventoryLevel(locationId:"gid://shopify/Location/71640547556") {
                             quantities(names:["incoming","on_hand","available","committed"]) {
                                 name
                                 quantity

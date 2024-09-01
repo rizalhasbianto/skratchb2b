@@ -4,12 +4,12 @@ import { utcToZonedTime } from "date-fns-tz";
 const today = utcToZonedTime(new Date(), "America/Los_Angeles");
 
 export const GetQuotesData = async (props) => {
-  const { page, rowsPerPage, query, sort, type } = props;
+  const { page, rowsPerPage, quoteQuery, sort, type } = props;
   const quotesRes = await useDataService("/api/quotes/get-quotes", "POST", {
     page: page,
     postPerPage: rowsPerPage,
-    query: query,
-    sort: sort,
+    query: quoteQuery,
+    sort: sort, 
     type: type ? type : "any",
   });
 
@@ -17,7 +17,7 @@ export const GetQuotesData = async (props) => {
 };
 
 export const GetQuotesDataSwr = (props) => {
-  const { page, rowsPerPage, session, sort, type, search } = props;
+  const { page, rowsPerPage, quoteQuery, sort, type, search } = props; 
   const theType = type ? type : "any";
   const queryPath =
     "page=" +
@@ -25,7 +25,7 @@ export const GetQuotesDataSwr = (props) => {
     "&postPerPage=" +
     rowsPerPage +
     "&query=" +
-    JSON.stringify(session) +
+    JSON.stringify(quoteQuery) +
     "&search=" +
     search +
     "&sort=" +
@@ -159,7 +159,7 @@ export const GetCompaniesSwr = (props) => {
   const { page, postPerPage, query, withQuote = true, search } = props;
   const queryString = query ? JSON.stringify(query) : "";
   const queryPath =
-    "withQuote==" +
+    "withQuote=" +
     withQuote +
     "&page=" +
     page +
@@ -303,7 +303,7 @@ export const UpdateCompanyCatalog = async (props) => {
 };
 
 export const AddNewUserToCompanyMongo = async (props) => {
-  const { companyId, newUserData, userData = [], shopifyCustomerId } = props;
+  const { companyId, newUserData, userData = [], shopifyCustomerId, shopifyCompanyContactId } = props;
 
   if (userData.length > 0) {
     userData.map((itm) => {
@@ -319,6 +319,7 @@ export const AddNewUserToCompanyMongo = async (props) => {
     {
       userId: newUserData.id,
       shopifyCustomerId: shopifyCustomerId,
+      shopifyCompanyContactId: shopifyCompanyContactId,
       default: newUserData.default ? true : false,
     },
   ];
@@ -346,25 +347,20 @@ export const UpdateCompanyContactDefault = async (props) => {
   const mongoRes = await useDataService("/api/company/update-company", "POST", {
     id: companyId,
     updateData: {
-      contact: newContactDefault,
+      contacts: newContactDefault,
     },
   });
   return mongoRes;
 };
 
 export const UpdateCompanyUserToMongo = async (id, updatedData, userData) => {
-  const findUserTarget = userData.findIndex((item) => item.detail.email === updatedData.email);
-  const contactUpdate = [...userData];
-  contactUpdate[findUserTarget] = {
-    name: updatedData.firstName + " " + updatedData.lastName,
-    email: updatedData.email,
-    phone: updatedData.phone,
-    default: userData[findUserTarget].default,
-  };
-  const mongoRes = await useDataService("/api/company/update-company", "POST", {
-    id: id,
+  const findUserTarget = userData.find((item) => item.detail.email === updatedData.email);
+  const mongoRes = await useDataService("/api/auth/update-user", "POST", {
+    id: findUserTarget.userId,
     updateData: {
-      contact: contactUpdate,
+      email:updatedData.email,
+      name:updatedData.firstName + " " + updatedData.lastName,
+      phone:updatedData.phone
     },
   });
   return mongoRes;
@@ -490,7 +486,8 @@ export const GetUsers = (props) => {
   return mongoRes;
 };
 
-export const RegisterUser = async (userData, companyId, shopifyCustomerId) => {
+export const RegisterUser = async (userData, companyId, shopifyCustomerId, shopifyCompanyContactId) => {
+
   const mongoRes = await useDataService("/api/auth/register-user", "POST", {
     name: userData.contactFirstName + " " + userData.contactLastName,
     email: userData.contactEmail,
@@ -504,6 +501,7 @@ export const RegisterUser = async (userData, companyId, shopifyCustomerId) => {
     role: userData.role ? userData.role : "customer",
     signUpDate: utcToZonedTime(new Date(), "America/Los_Angeles"),
     shopifyCustomerId: shopifyCustomerId,
+    shopifyCompanyContactId: shopifyCompanyContactId
   });
 
   return mongoRes;
@@ -630,5 +628,23 @@ export const GetCatalogSwr = (props) => {
   const queryString = query ? JSON.stringify(query) : "";
   const queryPath = "&page=" + page + "&postPerPage=" + postPerPage + "&query=" + queryString;
   const mongoRes = useSwrData("/api/catalog/get-catalog", queryPath);
+  return mongoRes;
+};
+
+export const GetTotalQuotes = (props) => {
+  const { query } = props;
+  const queryString = query ? JSON.stringify(query) : "";
+  const queryPath = "&query=" + queryString;
+  const mongoRes = useSwrData("/api/dashboard/get-total-quotes", queryPath);
+  return mongoRes;
+};
+
+export const GetTotalSales= () => {
+  const mongoRes = useSwrData("/api/dashboard/get-report");
+  return mongoRes;
+};
+
+export const SyncSales = async () => {
+  const mongoRes = await useDataService("/api/dashboard/sync-sales", "GET");
   return mongoRes;
 };

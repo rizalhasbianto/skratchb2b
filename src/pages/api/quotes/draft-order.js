@@ -14,25 +14,32 @@ export default async function createDraftOrder(req, res) {
           id: "${bodyObject.draftOrderId}",
           input: {
             email: "${bodyObject.companyBill.contact.detail.email}",
+            purchasingEntity: {
+              purchasingCompany: {
+                companyContactId:"gid://shopify/CompanyContact/${bodyObject.companyBill.contact.shopifyCompanyContactId}",
+                companyId:"gid://shopify/Company/${bodyObject.companyBill.company.shopifyCompanyId}",
+                companyLocationId:"gid://shopify/CompanyLocation/${bodyObject.companyBill.company.shopifyCompanyLocationId}"
+              }
+            },
             billingAddress: {
               address1:"${bodyObject.companyBill.location.address}",
               city:"${bodyObject.companyBill.location.city}",
-              company:"${bodyObject.companyBill.name}",
+              company:"${bodyObject.companyBill.company.name}",
               countryCode:US,
               firstName:"${firstName}"
               lastName:"${lastName}",
-              phone:"${bodyObject.companyBill.contact.detail.phone}",
+              phone:"",
               provinceCode:"${bodyObject.companyBill.location.state}",
               zip:"${bodyObject.companyBill.location.zip}"
             },
             shippingAddress: {
               address1:"${bodyObject.companyBill.location.address}",
               city:"${bodyObject.companyBill.location.city}",
-              company:"${bodyObject.companyBill.name}",
+              company:"${bodyObject.companyBill.company.name}",
               countryCode:US,
               firstName:"${firstName}"
               lastName:"${lastName}",
-              phone:"${bodyObject.companyBill.contact.detail.phone}",
+              phone:"",
               provinceCode:"${bodyObject.companyBill.location.state}",
               zip:"${bodyObject.companyBill.location.zip}"
             }
@@ -87,11 +94,18 @@ export default async function createDraftOrder(req, res) {
         mutation {
           draftOrderCreate(
             input: {
-              email: "${bodyObject.companyBill.contact.detail.email}",
+              email: "${bodyObject.companyBill.contact.detail.email}", 
+              purchasingEntity: {
+                purchasingCompany: {
+                  companyContactId:"gid://shopify/CompanyContact/${bodyObject.companyBill.contact.shopifyCompanyContactId}",
+                  companyId:"gid://shopify/Company/${bodyObject.companyBill.company.shopifyCompanyId}",
+                  companyLocationId:"gid://shopify/CompanyLocation/${bodyObject.companyBill.company.shopifyCompanyLocationId}"
+                }
+              },
               billingAddress: {
                 address1:"${bodyObject.companyBill.location.address}",
                 city:"${bodyObject.companyBill.location.city}",
-                company:"${bodyObject.companyBill.name}",
+                company:"${bodyObject.companyBill.company.name}",
                 countryCode:US,
                 firstName:"${firstName}"
                 lastName:"${lastName}",
@@ -102,7 +116,7 @@ export default async function createDraftOrder(req, res) {
               shippingAddress: {
                 address1:"${bodyObject.companyBill.location.address}",
                 city:"${bodyObject.companyBill.location.city}",
-                company:"${bodyObject.companyBill.name}",
+                company:"${bodyObject.companyBill.company.name}",
                 countryCode:US,
                 firstName:"${firstName}"
                 lastName:"${lastName}",
@@ -155,5 +169,6 @@ export default async function createDraftOrder(req, res) {
   }
 
   const createDraft = await adminAPi(query);
+  console.log("createDraft", createDraft)
   res.json({ status: 200, createDraft });
 }

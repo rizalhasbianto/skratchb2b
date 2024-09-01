@@ -15,7 +15,7 @@ export const SyncQuoteToShopify = async (
             }`;
   });
 
-  const resSendToShopify = await useDataService("/api/shopify/draft-order", "POST", {
+  const resSendToShopify = await useDataService("/api/quotes/draft-order", "POST", {
     lineItems,
     poNumber: quoteId,
     companyBill,
@@ -131,7 +131,7 @@ export const GetProductsInfinite = (props) => {
   return dataRes;
 };
 
-export const GetProductsPaginate = (props) => {
+export const GetProductsPaginate = (props) => { 
   const { runFetch } = props
   const param = generateParams(props)
   const dataRes = useSwrData(param.url, param.paramQuery, runFetch);
@@ -165,7 +165,6 @@ export const GetProductsShopify = async (selectedFilter, productPerPage, lastCur
 export const GetProductVariantsShopify = (props) => {
   const { variantIDs, shopifyCompanyLocationID } = props
   const variantQuery = `variantIDs=${JSON.stringify(variantIDs)}&shopifyCompanyLocationID=${shopifyCompanyLocationID}`
-  console.log("variantQuery", JSON.stringify(variantIDs))
   const dataRes = useDataService(`/api/product/get-multiple-product-variants?${variantQuery}`, "GET");
   return dataRes;
 }
@@ -253,11 +252,13 @@ export const GetSingleOrderSwr = (id) => {
   return productRes;
 };
 
-export const SyncUserShopify = async (userData) => {
+export const SyncUserShopify = async (userData, shopifyCompanyId) => {
   const shopifyRes = await useDataService("/api/auth/sync-customer", "POST", {
     firstName: userData.contactFirstName,
     lastName: userData.contactLastName,
     email: userData.contactEmail,
+    phone: userData.contactPhone,
+    shopifyCompanyId: userData.shopifyCompanyId
   });
   return shopifyRes;
 };
@@ -310,4 +311,17 @@ export const GetPricelistPrices = async (products, shopifyCatalog) => {
     priceListID: shopifyCatalog.newData.data.catalog.priceList.id
   });
   return shopifyRes;
+};
+
+export const GetOrdersCount = (props) => {
+  const { query } = props;
+  const queryString = query ? JSON.stringify(query) : "";
+  const queryPath = "&status=" + queryString;
+  const mongoRes = useSwrData("/api/dashboard/get-orders-count", queryPath);
+  return mongoRes;
+};
+
+export const GetTodayOrders = () => {
+  const mongoRes = useSwrData("/api/dashboard/get-orders-today");
+  return mongoRes;
 };

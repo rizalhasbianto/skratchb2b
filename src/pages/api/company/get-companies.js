@@ -58,7 +58,6 @@ export default async function getData(req, res) {
 
   let relatedQuote = [];
   if (bodyObject.withQuote === "true") {
-    console.log("run get companies with quote")
     relatedQuote = await db
       .collection(collectionQuote)
       .find({ "company.name": { $in: companyNames }, status: "open" })
